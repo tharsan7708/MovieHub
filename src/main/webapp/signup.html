@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>CineBook - Signup</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #eaf0f6;
+    padding: 30px;
+}
+
+.card {
+    background: white;
+    width: 460px;
+    margin: 35px auto;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.15);
+}
+
+h2 {
+    color: #174d7a;
+    text-align: center;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 13px 0 5px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+    border: 1px solid #bbb;
+    border-radius: 5px;
+}
+
+button {
+    background: #174d7a;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 5px;
+    margin-top: 18px;
+    cursor: pointer;
+}
+
+.footer {
+    border-top: 1px solid #ddd;
+    margin-top: 22px;
+    padding-top: 12px;
+    font-size: 11px;
+    color: #888;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>Create CineBook Account</h2>
+
+<form action="SignupServlet" method="post">
+
+<label>Username</label>
+<input type="text" name="username"
+placeholder="Choose a username"
+pattern="[A-Za-z0-9]+" required>
+
+<label>Email</label>
+<input type="email" name="email"
+placeholder="Enter your email" required>
+
+<label>Password</label>
+<input type="password" name="password"
+placeholder="Create password" required>
+
+<button type="submit">Sign Up</button>
+
+</form>
+
+<p>Already registered?
+<a href="login.html">Login here</a>
+</p>
+
+<div class="footer">
+CineBook | Student: 721225ADDA59
+</div>
+
+</div>
+
+</body>
+</html>
