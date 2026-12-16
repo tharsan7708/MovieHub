@@ -7,44 +7,20 @@ import java.sql.SQLException;
 
 public class DBConnection {
 
-    private static final String HOST =
-        System.getenv("MYSQLHOST");
+    private static final String URL =
+            "jdbc:mysql://localhost:3306/cinebook_db";
 
-    private static final String PORT =
-        System.getenv("MYSQLPORT");
+    private static final String USER = "root";
+    private static final String PASSWORD = "Thar@070708";
 
-    private static final String DATABASE =
-        System.getenv("MYSQLDATABASE");
-
-    private static final String USER =
-        System.getenv("MYSQLUSER");
-
-    private static final String PASSWORD =
-        System.getenv("MYSQLPASSWORD");
-
-    public static Connection getConnection() {
+    public static Connection getConnection() throws SQLException {
 
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
-
-            String url = "jdbc:mysql://" + HOST + ":" + PORT
-                + "/" + DATABASE
-                + "?useSSL=true&serverTimezone=Asia/Kolkata";
-
-            Connection con = DriverManager.getConnection(
-                url, USER, PASSWORD
-            );
-
-            System.out.println("Railway MySQL Connected Successfully!");
-
-            return con;
-
-        } catch (ClassNotFoundException | SQLException e) {
-
-            System.out.println("Database Connection Failed!");
-            e.printStackTrace();
-
-            return null;
+        } catch (ClassNotFoundException e) {
+            throw new SQLException("MySQL JDBC Driver not found!", e);
         }
+
+        return DriverManager.getConnection(URL, USER, PASSWORD);
     }
 }
